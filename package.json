@@ -1,0 +1,30 @@
+{
+  "name": "session-title",
+  "private": true,
+  "version": "0.0.0",
+  "description": "pi extension: generate a short session title for new sessions",
+  "keywords": ["pi-package"],
+  "type": "module",
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:knip": "knip",
+    "lint:jscpd": "jscpd -g",
+    "lint:all": "npm run lint && npm run lint:knip && npm run lint:jscpd"
+  },
+  "dependencies": {
+    "@mariozechner/pi-ai": "^0.68.0",
+    "@mariozechner/pi-coding-agent": "^0.68.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "jscpd": "^4.0.0",
+    "knip": "^5.0.0",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

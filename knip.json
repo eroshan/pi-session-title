@@ -1,0 +1,7 @@
+{
+  "entry": ["index.ts"],
+  "project": ["**/*.ts"],
+  "ignore": [],
+  "ignoreDependencies": [],
+  "ignoreExportsUsedInFile": true
+}
