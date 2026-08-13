@@ -15,11 +15,12 @@
  *   { "smallModel": "openai/gpt-4o-mini" }
  */
 
-import type { Api, Model } from "@mariozechner/pi-ai";
+import type { Api, Model } from "@earendil-works/pi-ai";
 import {
 	createAgentSession,
 	DefaultResourceLoader,
 	getAgentDir,
+	ModelRuntime,
 	SessionManager,
 	SettingsManager,
 	type AgentSession,
@@ -27,7 +28,7 @@ import {
 	type ExtensionAPI,
 	type ExtensionCommandContext,
 	type ExtensionContext,
-} from "@mariozechner/pi-coding-agent";
+} from "@earendil-works/pi-coding-agent";
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -415,10 +416,11 @@ export default function (pi: ExtensionAPI) {
 
 			if (runId !== generationRunId || sessionKeyAtStart !== activeSessionKey) return;
 
+			const modelRuntime = await ModelRuntime.create();
 			const created = await createAgentSession({
 				cwd: ctx.cwd,
 				agentDir: getAgentDir(),
-				modelRegistry: ctx.modelRegistry,
+				modelRuntime,
 				model: selected.resolvedModel,
 				thinkingLevel: "off",
 				resourceLoader,

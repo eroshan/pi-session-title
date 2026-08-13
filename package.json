@@ -16,8 +16,8 @@
     "lint:all": "npm run lint && npm run lint:knip && npm run lint:jscpd"
   },
   "dependencies": {
-    "@mariozechner/pi-ai": "^0.68.0",
-    "@mariozechner/pi-coding-agent": "^0.68.0"
+    "@earendil-works/pi-ai": "^0.84.1",
+    "@earendil-works/pi-coding-agent": "^0.84.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
